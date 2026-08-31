@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Truemed navigation redesign</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-version="proposed" data-viewport="desktop" data-persona="individuals" data-surface="shoppers">
+  <div class="chrome">
+    <div class="chrome-top">
+      <h1>Truemed navigation redesign <span class="chrome-kicker">Interactive prototype · not production</span></h1>
+    </div>
+    <div class="chrome-controls">
+      <div class="control">
+        <span class="control-label">Nav</span>
+        <div class="seg" role="group" aria-label="Navigation version">
+          <button type="button" data-set="version" data-value="current">Current</button>
+          <button type="button" data-set="version" data-value="proposed" aria-pressed="true">Proposed</button>
+        </div>
+      </div>
+      <div class="control">
+        <span class="control-label">Viewport</span>
+        <div class="seg" role="group" aria-label="Viewport">
+          <button type="button" data-set="viewport" data-value="desktop" aria-pressed="true">Desktop 30%</button>
+          <button type="button" data-set="viewport" data-value="mobile">Mobile 70%</button>
+        </div>
+      </div>
+      <div class="control">
+        <span class="control-label">Surface</span>
+        <div class="seg" role="group" aria-label="Site surface">
+          <button type="button" data-set="surface" data-value="shoppers" aria-pressed="true">Shoppers</button>
+          <button type="button" data-set="surface" data-value="merchants">Merchants</button>
+          <button type="button" data-set="surface" data-value="administrators">Administrators</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <p class="lens-tip lens-individuals">Most visits. ~90% first heard about Truemed on a merchant site. Job: understand the purchase, get an LMN, or discover the marketplace.</p>
+    <p class="lens-tip lens-merchants">B2B. Job: accept HSA/FSA at checkout <em>and</em> get found on the marketplace — the channel that drives repeat.</p>
+    <p class="lens-tip lens-administrators">TPAs (HealthEquity, Fidelity, WEX). Job: evaluate substantiation, LMNs, and whether to approve claims. This door does not exist today.</p>
+
+    <div class="stage" id="stage">
+      <!-- CURRENT · SHOPPERS -->
+      <header class="site-header" data-version-panel="current" data-surface-panel="shoppers">
+        <a class="logo" href="#"><img src="truemed-logo-teal.svg" alt="Truemed" /></a>
+
+        <nav class="desktop-only desktop-header header-nav" aria-label="Current desktop navigation">
+          <ul class="nav-links">
+            <li>
+              <button class="nav-item" aria-expanded="false" data-panel="current-shop">Shop <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="panel current-shop" id="current-shop">
+                <a class="all-cat" href="#">All Categories</a>
+                <div class="current-cats">
+                  <a href="#">Fitness Equipment</a>
+                  <a href="#">Health Tech</a>
+                  <a href="#">Sleep</a>
+                  <a href="#">Supplements</a>
+                  <a href="#">Red Light Therapy</a>
+                  <a href="#">Adaptive Footwear</a>
+                  <a href="#">Sauna &amp; Cold Plunge</a>
+                  <a href="#">Home Health</a>
+                  <a href="#">Gyms &amp; Studios</a>
+                </div>
+              </div>
+            </li>
+            <li><a class="nav-link" href="#">Blog</a></li>
+            <li><a class="nav-link" href="#">About</a></li>
+            <li><a class="nav-link" href="#">Help Center</a></li>
+            <li class="nav-split" aria-hidden="true"></li>
+            <li><a class="nav-link" href="#">For Businesses</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-spacer desktop-only"></div>
+
+        <div class="search desktop-only">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+          <input type="search" placeholder="Search Partners &amp; Products" />
+        </div>
+        <a class="btn btn-ghost desktop-only" href="#">Sign In</a>
+        <a class="btn btn-primary desktop-only" href="#">Shop All</a>
+
+        <div class="current-mobile-actions mobile-only">
+          <span class="pill-link">For Businesses</span>
+          <button class="icon-btn" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg></button>
+          <button class="icon-btn" type="button" data-open-drawer="current-drawer" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+
+        <div class="drawer" id="current-drawer">
+          <div class="drawer-top">
+            <img src="truemed-logo-teal.svg" alt="Truemed" width="110" />
+            <button class="icon-btn" type="button" data-close-drawer aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <div class="drawer-section">
+            <h2>Shop</h2>
+            <a class="sub" href="#">All Categories</a>
+            <div class="cat-grid">
+              <a href="#">Fitness Equipment</a>
+              <a href="#">Health Tech</a>
+              <a href="#">Sleep</a>
+              <a href="#">Supplements</a>
+              <a href="#">Red Light Therapy</a>
+              <a href="#">Adaptive Footwear</a>
+              <a href="#">Sauna &amp; Cold Plunge</a>
+              <a href="#">Home Health</a>
+            </div>
+            <a class="sub" href="#">Gyms &amp; Studios</a>
+          </div>
+          <div class="drawer-section">
+            <a class="block" href="#">Blog</a>
+            <a class="block" href="#">About</a>
+            <a class="block" href="#">Help Center</a>
+          </div>
+          <div class="drawer-section">
+            <a class="block" href="#">For Businesses</a>
+          </div>
+          <a class="drawer-cta" href="#">Shop All</a>
+        </div>
+      </header>
+
+      <!-- CURRENT · MERCHANTS -->
+      <header class="site-header" data-version-panel="current" data-surface-panel="merchants">
+        <a class="logo" href="#"><img src="truemed-logo-teal.svg" alt="Truemed" /></a>
+        <nav class="desktop-only header-nav" aria-label="Current merchant navigation">
+          <ul class="nav-links">
+            <li>
+              <button class="nav-item" aria-expanded="false" data-panel="current-products">Products <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="panel" id="current-products">
+                <a class="menu-row" href="#">Shopify</a>
+                <a class="menu-row" href="#">WooCommerce</a>
+                <a class="menu-row" href="#">Custom API</a>
+              </div>
+            </li>
+            <li><a class="nav-link" href="#">Case Studies</a></li>
+            <li><a class="nav-link" href="#">Partners Support</a></li>
+            <li><a class="nav-link" href="#">For Shoppers</a></li>
+          </ul>
+        </nav>
+        <div class="header-spacer desktop-only"></div>
+        <a class="btn btn-ghost desktop-only" href="#">Sign into Dashboard</a>
+        <a class="btn btn-primary desktop-only" href="#">Talk to Sales</a>
+        <div class="current-mobile-actions mobile-only">
+          <span class="pill-link">For Shoppers</span>
+          <button class="icon-btn" type="button" data-open-drawer="current-merchant-drawer" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+        <div class="drawer" id="current-merchant-drawer">
+          <div class="drawer-top">
+            <img src="truemed-logo-teal.svg" alt="" width="110" />
+            <button class="icon-btn" type="button" data-close-drawer aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <a class="block" href="#">Products</a>
+          <a class="block" href="#">Case Studies</a>
+          <a class="block" href="#">Partners Support</a>
+          <a class="block" href="#">For Shoppers</a>
+          <a class="drawer-cta" href="#">Talk to Sales</a>
+        </div>
+      </header>
+
+      <!-- CURRENT · ADMINISTRATORS (does not exist — empty state) -->
+      <header class="site-header" data-version-panel="current" data-surface-panel="administrators">
+        <a class="logo" href="#"><img src="truemed-logo-teal.svg" alt="Truemed" /></a>
+        <p style="margin:0; font-size:14px; color:var(--secondary);">No administrator surface today. TPAs land on the shopper marketplace or a generic Help Center article.</p>
+      </header>
+
+      <!-- PROPOSED · SHOPPERS -->
+      <header class="site-header" data-version-panel="proposed" data-surface-panel="shoppers">
+        <a class="logo" href="#"><img src="truemed-logo-teal.svg" alt="Truemed" /></a>
+
+        <nav class="desktop-only desktop-header header-nav" aria-label="Proposed shopper navigation">
+          <ul class="nav-links">
+            <li>
+              <button class="nav-item" aria-expanded="false" data-panel="shop-mega">Shop <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="panel shop-panel" id="shop-mega">
+                <div class="panel-col">
+                  <h3>Shop by category</h3>
+                  <ul class="cat-list">
+                    <li><a href="#">Fitness Equipment<span class="hint">Bikes, strength, recovery</span></a></li>
+                    <li><a href="#">Health Tech<span class="hint">Wearables, diagnostics</span></a></li>
+                    <li><a href="#">Sleep</a></li>
+                    <li><a href="#">Supplements</a></li>
+                    <li><a href="#">Red Light &amp; Recovery</a></li>
+                    <li><a href="#">Adaptive Footwear</a></li>
+                    <li><a href="#">Sauna &amp; Cold Plunge</a></li>
+                    <li><a href="#">Home Health</a></li>
+                    <li><a href="#">Gyms &amp; Studios</a></li>
+                    <li><a href="#" style="color:var(--sage)">All eligible products →</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <h3>Featured on the marketplace</h3>
+                  <div class="featured-grid">
+                    <a class="feature-card" href="#"><span class="tag">New</span><strong>Shop Meta with Truemed</strong></a>
+                    <a class="feature-card" href="#"><span class="tag">HSA/FSA eligible</span><strong>Peloton</strong></a>
+                    <a class="feature-card" href="#"><span class="tag">HSA/FSA eligible</span><strong>AG1</strong></a>
+                    <a class="feature-card" href="#"><span class="tag">HSA/FSA eligible</span><strong>solidcore</strong></a>
+                  </div>
+                  <a class="panel-cta" href="#">Shop all eligible products <span>→</span></a>
+                </div>
+              </div>
+            </li>
+            <li>
+              <button class="nav-item" aria-expanded="false" data-panel="how-mega">How it works <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="panel how-panel" id="how-mega">
+                <a class="menu-row" href="#">Using HSA/FSA with Truemed<span class="hint">Shop here or at a partner brand — same process</span></a>
+                <a class="menu-row" href="#">Get your Letter of Medical Necessity<span class="hint">Independent clinician review. 90% issued within 7 hours</span></a>
+                <a class="menu-row" href="#">Pay at checkout or reimburse later<span class="hint">HSA/FSA card, or submit to your administrator</span></a>
+                <a class="menu-row" href="#">If a claim is denied<span class="hint">What HealthEquity, Fidelity, WEX and others typically need</span></a>
+                <div class="panel-foot">
+                  <a href="#">See the full process →</a>
+                  <a href="#">Find my LMN →</a>
+                </div>
+              </div>
+            </li>
+            <li><a class="nav-link" href="#">Help</a></li>
+          </ul>
+
+          <span class="nav-split" aria-hidden="true"></span>
+
+          <ul class="nav-links nav-quiet">
+            <li>
+              <button class="nav-item" data-for="merchants" aria-expanded="false" data-panel="merch-mega">Merchants <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="panel biz-panel" id="merch-mega">
+                <div class="two-col">
+                  <a class="menu-row" href="#">Accept HSA/FSA at checkout<span class="hint">Shopify, Woo, API, in-store. Live in under 7 days</span></a>
+                  <a class="menu-row" href="#">Get discovered on the marketplace<span class="hint">The channel that 2× repeat purchase in 90 days</span></a>
+                  <a class="menu-row" href="#">Integrations<span class="hint">Shopify · WooCommerce · Custom API</span></a>
+                  <a class="menu-row" href="#">Case studies<span class="hint">Echelon, Momentous, Rest</span></a>
+                </div>
+                <div class="panel-foot">
+                  <a href="#">Merchant dashboard →</a>
+                  <a href="#">Talk to sales →</a>
+                </div>
+              </div>
+            </li>
+            <li>
+              <button class="nav-item" data-for="administrators" aria-expanded="false" data-panel="admin-mega">Administrators <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="panel how-panel" id="admin-mega">
+                <a class="menu-row" href="#">For HSA/FSA administrators<span class="hint">How Truemed fits your claims workflow</span></a>
+                <a class="menu-row" href="#">How claims are substantiated<span class="hint">Independent licensed clinicians, not Truemed employees</span></a>
+                <a class="menu-row" href="#">LMN documentation standards<span class="hint">Diagnosis, treatment, duration, credentials</span></a>
+                <a class="menu-row" href="#">Resources for TPAs<span class="hint">HealthEquity, Fidelity, WEX, and others</span></a>
+                <div class="panel-foot"><a href="#">Contact partnerships →</a></div>
+              </div>
+            </li>
+          </ul>
+
+          <div class="header-spacer"></div>
+
+          <div class="search">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+            <input type="search" placeholder="Search eligible products" />
+          </div>
+          <a class="btn btn-ghost" href="#">Sign in</a>
+          <a class="btn btn-primary" href="#">Shop all</a>
+        </nav>
+
+        <div class="mobile-header mobile-only">
+          <div class="search mobile-search">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+            <input type="search" placeholder="Search products" />
+          </div>
+          <button class="icon-btn" type="button" data-open-drawer="proposed-drawer" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+
+        <div class="drawer" id="proposed-drawer">
+          <div class="drawer-top">
+            <img src="truemed-logo-teal.svg" alt="Truemed" width="110" />
+            <button class="icon-btn" type="button" data-close-drawer aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <div class="drawer-section">
+            <h2>Shop</h2>
+            <a class="sub" href="#" style="color:var(--sage); font-weight:500;">All eligible products</a>
+            <div class="cat-grid">
+              <a href="#">Fitness Equipment</a>
+              <a href="#">Health Tech</a>
+              <a href="#">Sleep</a>
+              <a href="#">Supplements</a>
+              <a href="#">Red Light &amp; Recovery</a>
+              <a href="#">Adaptive Footwear</a>
+              <a href="#">Sauna &amp; Cold Plunge</a>
+              <a href="#">Home Health</a>
+            </div>
+            <a class="sub" href="#">Gyms &amp; Studios</a>
+          </div>
+          <div class="drawer-section">
+            <a class="block" href="#">How it works</a>
+            <a class="sub" href="#">Find my Letter of Medical Necessity</a>
+            <a class="sub" href="#">Pay now or reimburse later</a>
+            <a class="block" href="#">Help</a>
+            <a class="block" href="#">Sign in</a>
+          </div>
+          <div class="drawer-section">
+            <p class="biz-label">For partners</p>
+            <a class="block" href="#">Merchants</a>
+            <a class="sub" href="#">Accept HSA/FSA · Get discovered</a>
+            <a class="block" href="#">Administrators</a>
+            <a class="sub" href="#">Claims, LMNs, substantiation</a>
+          </div>
+          <a class="drawer-cta" href="#">Shop all eligible products</a>
+        </div>
+      </header>
+
+      <!-- PROPOSED · MERCHANTS -->
+      <header class="site-header" data-version-panel="proposed" data-surface-panel="merchants">
+        <a class="logo" href="#"><img src="truemed-logo-teal.svg" alt="Truemed" /></a>
+        <nav class="desktop-only header-nav" aria-label="Proposed merchant navigation">
+          <ul class="nav-links">
+            <li>
+              <button class="nav-item" aria-expanded="false" data-panel="m-product">Payments <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="panel" id="m-product" style="min-width:280px;">
+                <a class="menu-row" href="#">Shopify</a>
+                <a class="menu-row" href="#">WooCommerce</a>
+                <a class="menu-row" href="#">Custom API</a>
+                <a class="menu-row" href="#">In-store retail</a>
+              </div>
+            </li>
+            <li>
+              <button class="nav-item" aria-expanded="false" data-panel="m-mkt">Marketplace <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="panel how-panel" id="m-mkt">
+                <a class="menu-row" href="#">Get discovered by HSA/FSA shoppers<span class="hint">13% of HSA/FSA revenue, on average, is sourced here</span></a>
+                <a class="menu-row" href="#">How listing works<span class="hint">No extra cost. Shoppers who find you here 2× repurchase</span></a>
+                <a class="menu-row" href="#">Categories &amp; merchandising</a>
+              </div>
+            </li>
+            <li><a class="nav-link" href="#">Case studies</a></li>
+            <li><a class="nav-link" href="#">Support</a></li>
+            <li class="nav-split" aria-hidden="true"></li>
+            <li><a class="nav-link" href="#">For shoppers</a></li>
+            <li><a class="nav-link" href="#">For administrators</a></li>
+          </ul>
+          <div class="header-spacer"></div>
+          <a class="btn btn-ghost" href="#">Dashboard</a>
+          <a class="btn btn-primary" href="#">Talk to sales</a>
+        </nav>
+        <div class="current-mobile-actions mobile-only">
+          <button class="icon-btn" type="button" data-open-drawer="proposed-merchant-drawer" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+        <div class="drawer" id="proposed-merchant-drawer">
+          <div class="drawer-top">
+            <img src="truemed-logo-teal.svg" alt="" width="110" />
+            <button class="icon-btn" type="button" data-close-drawer aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <a class="block" href="#">Payments</a>
+          <a class="block" href="#">Marketplace</a>
+          <a class="sub" href="#">Get discovered by HSA/FSA shoppers</a>
+          <a class="block" href="#">Case studies</a>
+          <a class="block" href="#">Support</a>
+          <div class="drawer-section">
+            <p class="biz-label">Other audiences</p>
+            <a class="block" href="#">For shoppers</a>
+            <a class="block" href="#">For administrators</a>
+          </div>
+          <a class="drawer-cta" href="#">Talk to sales</a>
+        </div>
+      </header>
+
+      <!-- PROPOSED · ADMINISTRATORS -->
+      <header class="site-header" data-version-panel="proposed" data-surface-panel="administrators">
+        <a class="logo" href="#"><img src="truemed-logo-teal.svg" alt="Truemed" /></a>
+        <nav class="desktop-only header-nav" aria-label="Proposed administrator navigation">
+          <ul class="nav-links">
+            <li><a class="nav-link" href="#">How claims work</a></li>
+            <li><a class="nav-link" href="#">LMN standards</a></li>
+            <li><a class="nav-link" href="#">Independent review</a></li>
+            <li><a class="nav-link" href="#">TPA resources</a></li>
+            <li class="nav-split" aria-hidden="true"></li>
+            <li><a class="nav-link" href="#">For shoppers</a></li>
+            <li><a class="nav-link" href="#">For merchants</a></li>
+          </ul>
+          <div class="header-spacer"></div>
+          <a class="btn btn-primary" href="#">Contact partnerships</a>
+        </nav>
+        <div class="current-mobile-actions mobile-only">
+          <button class="icon-btn" type="button" data-open-drawer="proposed-admin-drawer" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+        <div class="drawer" id="proposed-admin-drawer">
+          <div class="drawer-top">
+            <img src="truemed-logo-teal.svg" alt="" width="110" />
+            <button class="icon-btn" type="button" data-close-drawer aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <a class="block" href="#">How claims work</a>
+          <a class="block" href="#">LMN standards</a>
+          <a class="block" href="#">Independent review</a>
+          <a class="block" href="#">TPA resources</a>
+          <div class="drawer-section">
+            <p class="biz-label">Other audiences</p>
+            <a class="block" href="#">For shoppers</a>
+            <a class="block" href="#">For merchants</a>
+          </div>
+          <a class="drawer-cta" href="#">Contact partnerships</a>
+        </div>
+      </header>
+
+      <div class="scrim" id="scrim"></div>
+
+      <main class="page">
+        <section class="hero" data-surface-copy="shoppers">
+          <p class="eyebrow">HSA / FSA marketplace</p>
+          <h2>Save 30% on the health products you already buy.</h2>
+          <p>Qualified customers use pre-tax dollars at trusted brands — on merchant sites, or here.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#">Shop all eligible products</a>
+            <a class="btn btn-ghost" href="#">How it works</a>
+          </div>
+        </section>
+        <section class="hero" data-surface-copy="merchants" hidden>
+          <p class="eyebrow">For merchants</p>
+          <h2>Accept HSA/FSA. Get found by shoppers who come back.</h2>
+          <p>Payments at checkout, plus a marketplace that sources ~13% of HSA/FSA revenue and 2× repeat within 90 days.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#">Talk to sales</a>
+            <a class="btn btn-ghost" href="#">Marketplace for brands</a>
+          </div>
+        </section>
+        <section class="hero" data-surface-copy="administrators" hidden>
+          <p class="eyebrow">For HSA/FSA administrators</p>
+          <h2>Claims you can review. Documentation that holds up.</h2>
+          <p>Independent licensed clinicians issue LMNs. Truemed does not approve claims — you do. This surface gives TPAs the substantiation standards they actually evaluate against.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#">See LMN standards</a>
+            <a class="btn btn-ghost" href="#">How substantiation works</a>
+          </div>
+        </section>
+
+        <div class="product-row" data-surface-copy="shoppers">
+          <figure class="product"><div class="swatch"></div><figcaption><strong>Peloton</strong><span>Fitness · HSA/FSA eligible</span></figcaption></figure>
+          <figure class="product"><div class="swatch s2"></div><figcaption><strong>Meta</strong><span>Health tech · New</span></figcaption></figure>
+          <figure class="product"><div class="swatch s3"></div><figcaption><strong>AG1</strong><span>Supplements</span></figcaption></figure>
+          <figure class="product"><div class="swatch s4"></div><figcaption><strong>solidcore</strong><span>Gyms &amp; studios</span></figcaption></figure>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <section class="brief">
+    <div class="brief-grid">
+      <article class="card">
+        <h3>What’s wrong with the current nav</h3>
+        <ul>
+          <li><b>It is a content site with a shop attached.</b> Shop, Blog, About, and Help Center sit at equal weight. The marketplace — the differentiator, and the thing that 2× repeat — is one item in five.</li>
+          <li><b>Mobile chrome is inverted.</b> 70% of visits are mobile. The only persistent label besides the logo is “For Businesses.” Shoppers who just came from Peloton checkout do not need a sales door in the header.</li>
+          <li><b>The 90% path has no home.</b> Most people first hear about Truemed on a merchant site. “How it works,” LMN, and reimbursement live in the footer. The nav assumes they already came to browse.</li>
+          <li><b>Administrators are missing.</b> “For Businesses” is merchant language. A claims analyst at HealthEquity or WEX will not self-identify there. Today they have no door.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>What I would change</h3>
+        <ul>
+          <li><b>Default to the shopper.</b> No persona picker. Primary items are Shop, How it works, Help. Merchants and Administrators sit after a divider, quieter, so they are findable without competing.</li>
+          <li><b>Make Shop a marketplace, not a sitemap.</b> Categories plus featured brands. Search placeholder becomes “Search eligible products,” not “Partners &amp; Products.”</li>
+          <li><b>Put How it works in the header.</b> That is the onboarding nav for merchant-referred traffic: LMN, pay vs. reimburse, denied claims.</li>
+          <li><b>On mobile, search is the header.</b> Drop “For Businesses.” Logo, search field, menu. Partner links go to the bottom of the drawer.</li>
+          <li><b>Give merchants a Marketplace item</b> on their own surface — not just Payments / Shopify / API. Distribution is the moat.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>What I would not do</h3>
+        <ul>
+          <li><b>No “I am a…” switcher</b> as the primary nav. It forces a decision before the job. 90% of people should just shop or find their LMN.</li>
+          <li><b>No utility bar.</b> Extra row for 30% desktop, noise for everyone.</li>
+          <li><b>Blog and About leave primary nav.</b> They belong in the footer and in How it works / brand content. They do not earn a tap on a 390px screen.</li>
+          <li><b>Don’t collapse merchants and TPAs.</b> They have opposite jobs (grow GMV vs. approve/reject claims). One “For Businesses” label serves neither well.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ia">
+    <h3>Proposed information architecture</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Who it is for</th>
+          <th>Job it serves</th>
+          <th>Why it is here</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Shop (mega)</td>
+          <td>Individuals</td>
+          <td>Discover eligible products and brands</td>
+          <td>Marketplace is the differentiator. Shoppers who start here are 2× more likely to repurchase in 90 days.</td>
+        </tr>
+        <tr>
+          <td>How it works</td>
+          <td>Individuals, especially the 90% referred from a merchant</td>
+          <td>Understand Truemed, get an LMN, pay or reimburse, handle denials</td>
+          <td>This is currently footer-only. It is the real homepage job for merchant-referred traffic.</td>
+        </tr>
+        <tr>
+          <td>Help / Sign in</td>
+          <td>Individuals post-purchase</td>
+          <td>Find LMN, claims questions</td>
+          <td>Keep recovery tasks close without turning the nav into a help center.</td>
+        </tr>
+        <tr>
+          <td>Search</td>
+          <td>Individuals on mobile first</td>
+          <td>Go directly to a brand or product</td>
+          <td>Always-visible on mobile. 70% of traffic should not have to open a menu to start shopping.</td>
+        </tr>
+        <tr>
+          <td>Merchants</td>
+          <td>Brands</td>
+          <td>Accept HSA/FSA <em>and</em> get listed on the marketplace</td>
+          <td>Lead with distribution, not only integrations. That is the pitch competitors cannot copy easily.</td>
+        </tr>
+        <tr>
+          <td>Administrators</td>
+          <td>TPAs (HealthEquity, Fidelity, WEX…)</td>
+          <td>Evaluate substantiation and LMN quality</td>
+          <td>New. They approve or reject the claim. They need a trust surface, not a shop.</td>
+        </tr>
+        <tr>
+          <td class="cut">Blog, About</td>
+          <td>Everyone, weakly</td>
+          <td>Brand story, SEO</td>
+          <td>Move to footer. They dilute Shop on desktop and bury How it works on mobile.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <p class="note">
+    Prototype uses Truemed’s public brand tokens (sage <code>#05575f</code>, cream, PP Neue Montreal via their CDN, logo SVG).
+    Hover Shop, How it works, Merchants, and Administrators on desktop. Switch to Mobile 70% and open the menu.
+    Surfaces swap the header to match the audience — same pattern Stripe/Shopify use, without making shoppers pick a persona first.
+  </p>
+
+  <script src="app.js"></script>
+</body>
+</html>
