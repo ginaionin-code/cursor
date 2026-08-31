@@ -176,9 +176,10 @@ body[data-viewport="desktop"] .stage {
 body[data-viewport="mobile"] .stage {
   max-width: 390px;
   width: 390px;
-  border-radius: 28px;
-  min-height: 780px;
-  border: 8px solid #1a1a1a;
+  height: 780px;
+  max-height: 780px;
+  border-radius: 36px;
+  border: 10px solid #1a1a1a;
   overflow: hidden;
 }
 
@@ -552,7 +553,7 @@ body[data-viewport="mobile"] .desktop-header { display: none !important; }
   inset: 0;
   background: var(--white);
   z-index: 60;
-  padding: 12px 16px 24px;
+  padding: 20px 18px 28px;
   overflow: auto;
 }
 
@@ -671,6 +672,11 @@ body[data-viewport="desktop"] .drawer {
 }
 
 body[data-viewport="mobile"] .hero { padding: 28px 20px 20px; }
+
+body[data-viewport="mobile"] .page {
+  height: calc(780px - 12px - 64px);
+  overflow: auto;
+}
 
 .eyebrow {
   font-size: 12px;
